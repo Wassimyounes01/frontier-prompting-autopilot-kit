@@ -16,7 +16,7 @@
   <a href="#closed-loop-autopilot-architecture">Autopilot Loop</a> &nbsp;·&nbsp;
   <a href="#12-included-libraries-lib">12 Modules</a> &nbsp;·&nbsp;
   <a href="#12-frontier-gates-g1g12">12 Gates</a> &nbsp;·&nbsp;
-  <a href="#6-trigger-mid-task-pivot-matrix">Pivot Matrix</a> &nbsp;·&nbsp;
+  <a href="#6-trigger-mid-task-pivot-matrix--cli-reference">Pivot Matrix</a> &nbsp;·&nbsp;
   <a href="#honest-scope--limits">Honest Scope</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
