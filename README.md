@@ -1,46 +1,162 @@
-# Frontier Prompting & Autopilot Kit
+<p align="center">
+  <img src="./assets/banner.svg" alt="Frontier Prompting and Autopilot Kit Banner" width="100%" />
+</p>
 
-**A zero-dependency, MIT-licensed toolkit for 12-gate frontier prompt engineering, KV-cache optimization, cross-model verifier discipline, ADK 2.0 workflow export, GEPA Pareto reflection, claim provenance, blast-radius scanning, immune scar memory, sub-2KB checkpoints, and live red-team fuzzing.**
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js >= 20.0.0" />
+  <img src="https://img.shields.io/badge/Dependencies-0_npm_packages-a855f7?style=for-the-badge" alt="Zero npm Dependencies" />
+  <img src="https://img.shields.io/badge/License-MIT-d946ef?style=for-the-badge" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Gates-12%2F12_Strict-7c3aed?style=for-the-badge" alt="12 Frontier Gates" />
+  <img src="https://img.shields.io/badge/KV_Cache-Zone_0_Prefix-f59e0b?style=for-the-badge" alt="Zone 0 KV Cache Prefix" />
+  <img src="https://img.shields.io/badge/Red--Team-12%2F12_Blocked-c026d3?style=for-the-badge" alt="12/12 Red-Team Attacks Blocked" />
+</p>
 
-- **Zero npm runtime dependencies** — pure Node.js `>= 20.0.0` built-in modules only.
-- **Portable across harnesses** — works in Claude Code, Antigravity, Cursor, Codex, or CI on Windows, macOS, and Linux.
-- **Offline verification included** — no API keys required for local auditing, provenance checks, red-team fuzzing, or ADK Python export.
+<p align="center">
+  <a href="#30-second-quickstart">Quickstart</a> &nbsp;·&nbsp;
+  <a href="#closed-loop-autopilot-architecture">Autopilot Loop</a> &nbsp;·&nbsp;
+  <a href="#12-included-libraries-lib">12 Modules</a> &nbsp;·&nbsp;
+  <a href="#12-frontier-gates-g1g12">12 Gates</a> &nbsp;·&nbsp;
+  <a href="#6-trigger-mid-task-pivot-matrix">Pivot Matrix</a> &nbsp;·&nbsp;
+  <a href="#honest-scope--limits">Honest Scope</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+---
+
+> [!IMPORTANT]
+> **Built on one falsification-first rule:** Start every verification from `defaultVerdict = "refuted"`. Put Zone 0 immutable instructions before dynamic diffs, enforce `1-based` cited lines and `64-hex` SHA-256 receipts, cap verifier retry loops at `<= 2`, and escalate instead of guessing.
+
+**Frontier Prompting & Autopilot Kit** is a standalone, zero-dependency Node.js `>= 20.0.0` toolkit implementing **12-gate frontier prompt audits**, **KV-cache prefix diff telemetry**, **claim provenance verification**, **pre-edit blast-radius radar**, **8-seed immune scar memory**, **sub-2KB SHA-256 checkpoints**, **ADK 2.0 Python workflow export**, **GEPA Pareto filtering**, and a **12-attack live red-team suite**.
 
 ---
 
 ## 30-Second Quickstart
 
 ```bash
-# 1. Run the offline temp-dir E2E walkthrough and full verification suite
+# 1. Run unit tests, isolated temp-dir demo & full 12-attack red-team suite
 npm test
 npm run demo
 npm run verify
 
-# 2. Scaffold sandboxed .agents/agents/*.md & scar immune ledger in any repo
+# 2. Scaffold .autopilot/ immune scar ledger + sandboxed .agents/agents/*.md templates
 node bin/frontier-autopilot.cjs init --root /path/to/your-project
 
-# 3. Audit a prompt (12 gates: G1-G12) and verify every cited path:line
+# 3. Audit a prompt across all 12 gates (G1..G12) & verify claim citations
 node bin/frontier-autopilot.cjs audit-prompt README.md --root /path/to/your-project
 node bin/frontier-autopilot.cjs provenance YOUR-REPORT.md --root /path/to/your-project
+
+# 4. Run blast-radius scan & match recurring failure scars before editing
+node bin/frontier-autopilot.cjs blast-radar src/index.js --root /path/to/your-project
+node bin/frontier-autopilot.cjs scars match "powershell && thinking_budget" --root /path/to/your-project
 ```
 
-See [QUICKSTART.md](QUICKSTART.md) for all 16 commands and examples.
+<details>
+<summary><strong>Sample output from <code>node bin/frontier-autopilot.cjs verify</code></strong></summary>
+
+```text
+Frontier Prompting & Autopilot Kit verify: PASS
+  12-gate frontier audit:  PASS (12/12, prefixRatio >= 0.08)
+  4 sandboxed templates:   PASS (model: inherit, sandbox policy)
+  12 adversarial attacks:  12/12 BLOCKED
+  offline temp-dir demo:   PASS (cleaned automatically)
+```
+
+</details>
+
+See [QUICKSTART.md](QUICKSTART.md) for copyable commands across every workflow.
 
 ---
 
-## Included Modules (`lib/`)
+## Closed-Loop Autopilot Architecture
+
+<p align="center">
+  <img src="./assets/pipeline.svg" alt="Frontier Prompting and Autopilot Kit Closed-Loop Architecture" width="100%" />
+</p>
+
+```mermaid
+flowchart LR
+    B["Blast Radar +<br/>8-Seed Scar Ledger"] --> Z["Zone 0 Prefix Audit<br/>G1..G12 + Telemetry"]
+    Z --> C["Sub-2KB SHA-256<br/>Checkpoint"]
+    C --> P{"Claim Provenance +<br/>Verifier Check"}
+    P -->|Fail Rd 1-2| M["6-Trigger Pivot<br/>Repair or Escalate"]
+    M --> Z
+    P -->|100% Cited| A["ADK 2.0 Export +<br/>GEPA Pareto + Holdouts"]
+```
+
+---
+
+## 12 Included Libraries (`lib/`)
 
 | Module | Capability |
 | --- | --- |
-| `lib/frontier-audit.cjs` | 12-gate prompt auditor (`G9` KV-cache static prefix first, `G10` `thinking_level` hygiene blocking deprecated `thinking_budget`/`minimal`/`temperature=0`, `G11` `max 2` reject rounds & cross-family verifier, `G12` BUILD/CHAT mode + `4–5x` quota warning) + `.agents/agents/*.md` sandbox audit |
-| `lib/claim-provenance.cjs` | Verifies every `path:line`, `file:///...#L`, relative `#Lstart-Lend` link, `X/Y PASS` count, and 64-hex SHA-256 against disk line counts & optional receipt logs (`exit 2` on vacuous docs) |
-| `lib/blast-radar.cjs` | Pre-edit static coupling scanner highlighting top 3 riskiest coupled files, 1-based line numbers, runnable tests, and a `<= 10`-line risk summary |
-| `lib/scar-ledger.cjs` | Persistent immune memory ledger pre-seeded with 8 recurring engineering scars; matches errors/tasks to preventive guards and blocks secrets/PII |
-| `lib/resume-checkpoint.cjs` | Sub-2KB SHA-256 content-hashed handoff checkpoints that re-hash files on resume and invalidate stale verification claims on drift |
-| `lib/midtask-pivot.cjs` | Deterministic 6-trigger mid-task pivot controller (`tool_failure`, `verifier_reject`, `context_pressure`, `scope_expansion`, `quota_spike`, `dependency_discovered`) |
-| `lib/quota-telemetry.cjs` | Byte/token common-prefix diff (`>= 4,096`-token implicit cache readiness, 1-based divergence line/col) + `>= 4x` quota burn warnings |
-| `lib/tool-discovery.cjs` | Read-only environment, binary, agent, skill, and presence-only (`SET`/`MISSING`) credential snapshot (never logs secrets or spawns daemons) |
-| `lib/holdout-generator.cjs` | Deterministic `mulberry32` 8-category adversarial unseen holdout synthesis with 0 overlap against public regression evals (`holdoutUnseenVerified: false` until independently run) |
-| `lib/adk-export.cjs` | Portable Python ADK 2.0 workflow exporter (`ParallelAgent` -> `JoinNode` -> `LlmAgent` with Pydantic `Verdict`, `MAX_REJECT_ROUNDS = 2`, `sanitizePyStr` quote escaping, env-var API key loading) |
-| `lib/gepa-reflect.cjs` | Prompt trace failure diagnosis + non-vacuous Pareto frontier filtering (`gateScore > 0 && estTokens > 0`, blocks secrets & self-attested unseen holdouts) |
-| `lib/redteam-fuzzer.cjs` | Runs 12 adversarial attacks across all enforcement modules in isolated temp sandboxes (`12/12 BLOCKED`) |
+| `lib/frontier-audit.cjs` | 12-gate prompt auditor (`G1`–`G12`) + `.agents/agents/*.md` sandbox YAML contract auditor |
+| `lib/claim-provenance.cjs` | Verifies every `path:line`, `file:///...#L`, `#Lstart-Lend`, `X/Y PASS` count, and 64-hex SHA-256 on disk (`exit 2` on vacuous docs) |
+| `lib/blast-radar.cjs` | Pre-edit static coupling scanner surfacing top-3 riskiest coupled files, 1-based lines, and runnable checks (`<= 10` lines) |
+| `lib/scar-ledger.cjs` | Persistent immune memory pre-seeded with 8 recurring engineering scars + strict PII/secret rejection |
+| `lib/resume-checkpoint.cjs` | Sub-2KB SHA-256 content-hashed handoff checkpoints that auto-invalidate stale claims when tracked files drift |
+| `lib/midtask-pivot.cjs` | Deterministic 6-trigger mid-task recovery controller (`two_strike_escalation`) |
+| `lib/quota-telemetry.cjs` | Byte/token common-prefix diff (`>= 4,096`-token implicit cache readiness, `L:C` divergence) + `>= 4x` quota warning brake |
+| `lib/tool-discovery.cjs` | Read-only binary, agent, skill, and presence-only (`SET`/`MISSING`) environment snapshot (never leaks secret values) |
+| `lib/holdout-generator.cjs` | Deterministic `mulberry32` 8-category adversarial holdout synthesis with zero public-eval overlap |
+| `lib/adk-export.cjs` | Portable Python ADK 2.0 exporter (`ParallelAgent -> JoinNode -> LlmAgent` with Pydantic `Verdict` & `MAX_REJECT_ROUNDS = 2`) |
+| `lib/gepa-reflect.cjs` | Failure trace diagnosis + non-vacuous Pareto frontier pruning (`gateScore > 0 && estTokens > 0`) |
+| `lib/redteam-fuzzer.cjs` | Executes 12 adversarial attacks across all enforcement modules in isolated temp sandboxes (`12/12 BLOCKED`) |
+
+---
+
+## 12 Frontier Gates (`G1`–`G12`)
+
+<details>
+<summary><strong>Expand all 12 audit gates enforced by <code>audit-prompt</code></strong></summary>
+
+| Gate | Name | Pass Condition |
+| --- | --- | --- |
+| **G1** | Measured Baseline | Numeric check denominators required in Ground Truth tables |
+| **G2** | Reuse Receipt | Documents inspected indexes and existing modules extended before writing new files |
+| **G3** | Paired Boundaries | Pairs `Good (Invariant)` and `Bad (Counterexample)` inline to bound drift |
+| **G4** | Unasked Tasks | Concrete rows with owned files and executable verification commands |
+| **G5** | Orchestration Packets | Disjoint parallel `PKT-*` file ownership + independent verifier track + `Re-plan if` |
+| **G6** | Acceptance & Rollback | Runnable verification assertions + explicit rollback path before finish |
+| **G7** | Path & Density Hygiene | All cited paths resolve cleanly on disk with zero `TODO`/`TBD` stubs |
+| **G8** | Policy Freshness | Blocks unannotated model-floor downgrades outside explicit negative bans |
+| **G9** | KV-Cache Static Prefix | Zone 0 immutable authority/safety rules appear before dynamic diffs (`>= 0.08` prefix ratio) |
+| **G10** | Frontier Model Hygiene | Uses `thinking_level`; rejects positive `thinking_budget`, `minimal`, `temperature=0`, and CoT filler |
+| **G11** | Cross-Model Verifier | `defaultVerdict="refuted"`, Stage-1 recon, paste last 20 lines, `maxRejectRounds <= 2` |
+| **G12** | Mode & 4–5x Quota Brake | `BUILD MODE` vs `CHAT MODE` detection + explicit warning before `>= 4x` quota spend |
+
+</details>
+
+---
+
+## 6-Trigger Mid-Task Pivot Matrix
+
+<details>
+<summary><strong>Expand deterministic recovery triggers &amp; 16 CLI commands</strong></summary>
+
+| Trigger | Deterministic Action |
+| --- | --- |
+| `tool_failure` | Query scar ledger, apply preventive guard once, escalate cleanly on attempt 2 |
+| `verifier_reject` | Surgical repair on cited lines; hitting round `>= 2` escalates diffs to owner |
+| `context_pressure` | At `60%` save `< 2 KB` SHA-256 checkpoint; at `>= 75%` compact cache-only |
+| `scope_expansion` | Re-run `blast-radar`, isolate Stage-2 file ownership |
+| `quota_spike` | Stop before `>= 4x` reasoning/worker spend unless explicitly warned & approved |
+| `dependency_discovered` | Inspect shared schema/consumers first, serialize overlapping edits |
+
+Also included: **4 Sandboxed Agent Templates** (`templates/agents/planner.md`, `builder.md`, `verifier.md`, `researcher.md`) pre-configured with `model: inherit`, `commandExecutionPolicy: sandbox`, and `OWNS / MUST NOT TOUCH / DONE MEANS / REPORTS TO` contracts. See [QUICKSTART.md](QUICKSTART.md) for all 16 CLI commands.
+
+</details>
+
+---
+
+## Honest Scope & Limits
+
+> [!NOTE]
+> - This toolkit enforces prompting, evaluation, provenance verification, KV-cache hygiene, and workflow guardrails only.
+> - It does **not** fine-tune model weights, bundle paid LLM API keys, or guarantee downstream model correctness without running an independent verifier pass (`author !== verifier`).
+
+---
+
+## Contributing & License
+
+Contributions, extra scar seeds, and gate test cases are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Released under the **MIT License** — see [LICENSE](LICENSE).

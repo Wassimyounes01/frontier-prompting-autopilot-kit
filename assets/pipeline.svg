@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Frontier Prompting and Autopilot Closed Loop">
+  <defs>
+    <linearGradient id="bg-pipe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090611"/>
+      <stop offset="100%" stop-color="#130d22"/>
+    </linearGradient>
+    <marker id="arrow-fuchsia" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e879f9"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="376" rx="18" fill="url(#bg-pipe)" stroke="#2e1b4b" stroke-width="2"/>
+  <text x="36" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f0abfc" letter-spacing="1">CLOSED-LOOP FRONTIER AUTOPILOT PIPELINE</text>
+  <text x="1164" y="40" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94a3b8">Zero external npm deps · Offline testable</text>
+
+  <!-- Phase 1 -->
+  <g transform="translate(36, 68)">
+    <rect x="0" y="0" width="256" height="162" rx="14" fill="#160f29" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="14" y="14" width="106" height="22" rx="6" fill="#2e1065"/>
+    <text x="67" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#ddd6fe">1. PRE-EDIT RECON</text>
+    <text x="14" y="60" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Blast Radar &amp; Scars</text>
+    <text x="14" y="84" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• Top 3 coupled riskiest files</text>
+    <text x="14" y="104" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• 8 seeded recurring scars</text>
+    <text x="14" y="124" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• Presence-only tool radar</text>
+    <text x="14" y="146" font-family="ui-monospace, monospace" font-size="11" fill="#c4b5fd">blast-radar · scars · discover</text>
+  </g>
+  <line x1="296" y1="149" x2="322" y2="149" stroke="#e879f9" stroke-width="2.2" marker-end="url(#arrow-fuchsia)"/>
+
+  <!-- Phase 2 -->
+  <g transform="translate(326, 68)">
+    <rect x="0" y="0" width="256" height="162" rx="14" fill="#160f29" stroke="#e879f9" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="14" y="14" width="124" height="22" rx="6" fill="#4a044e"/>
+    <text x="76" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#f5d0fe">2. PROMPT &amp; CACHE</text>
+    <text x="14" y="60" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">12-Gate Frontier Audit</text>
+    <text x="14" y="84" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• Zone 0 static prefix first</text>
+    <text x="14" y="104" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• Blocks deprecated params</text>
+    <text x="14" y="124" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• 4–5x quota burn warning</text>
+    <text x="14" y="146" font-family="ui-monospace, monospace" font-size="11" fill="#f0abfc">audit-prompt · telemetry</text>
+  </g>
+  <line x1="586" y1="149" x2="612" y2="149" stroke="#e879f9" stroke-width="2.2" marker-end="url(#arrow-fuchsia)"/>
+
+  <!-- Phase 3 -->
+  <g transform="translate(616, 68)">
+    <rect x="0" y="0" width="256" height="162" rx="14" fill="#160f29" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="14" y="14" width="118" height="22" rx="6" fill="#451a03"/>
+    <text x="73" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#fde68a">3. RUNTIME PIVOT</text>
+    <text x="14" y="60" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Checkpoints &amp; Escalation</text>
+    <text x="14" y="84" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• 6 deterministic triggers</text>
+    <text x="14" y="104" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• Max 2 verifier reject rounds</text>
+    <text x="14" y="124" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• &lt;2KB SHA-256 drift detection</text>
+    <text x="14" y="146" font-family="ui-monospace, monospace" font-size="11" fill="#fcd34d">pivot · checkpoint · agents</text>
+  </g>
+  <line x1="876" y1="149" x2="902" y2="149" stroke="#e879f9" stroke-width="2.2" marker-end="url(#arrow-fuchsia)"/>
+
+  <!-- Phase 4 -->
+  <g transform="translate(906, 68)">
+    <rect x="0" y="0" width="258" height="162" rx="14" fill="#160f29" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="14" y="14" width="128" height="22" rx="6" fill="#2e1065"/>
+    <text x="78" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#ddd6fe">4. PROOF &amp; EXPORT</text>
+    <text x="14" y="60" font-family="system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Provenance &amp; ADK 2.0</text>
+    <text x="14" y="84" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• 1-based line &amp; hash proof</text>
+    <text x="14" y="104" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• Seeded unseen holdouts</text>
+    <text x="14" y="124" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">• GEPA Pareto + Python ADK</text>
+    <text x="14" y="146" font-family="ui-monospace, monospace" font-size="11" fill="#c4b5fd">provenance · redteam · adk</text>
+  </g>
+
+  <!-- Bottom Guarantee Strip -->
+  <rect x="36" y="254" width="1128" height="96" rx="14" fill="#120b20" stroke="#e879f9" stroke-opacity="0.35" stroke-width="1.2"/>
+  <text x="58" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#fde68a">LIVE ADVERSARIAL DEFENSE GUARANTEES (12/12 ATTACKS BLOCKED)</text>
+  <text x="58" y="308" font-family="system-ui, sans-serif" font-size="13" fill="#e2e8f0">• Rejects line-1 cache bust edits   • Blocks fabricated path:line citations   • Invalidates stale checkpoint claims on file drift</text>
+  <text x="58" y="330" font-family="system-ui, sans-serif" font-size="13" fill="#e2e8f0">• Strips secrets/PII before logging   • Rejects vacuous 0-gate Pareto rows   • Escalates instead of retrying past round 2</text>
+</svg>
