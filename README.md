@@ -128,10 +128,10 @@ flowchart LR
 
 ---
 
-## 6-Trigger Mid-Task Pivot Matrix
+## 6-Trigger Mid-Task Pivot Matrix & CLI Reference
 
 <details>
-<summary><strong>Expand deterministic recovery triggers &amp; 16 CLI commands</strong></summary>
+<summary><strong>Expand 6-trigger recovery matrix, 4 sandboxed templates &amp; all 16 CLI commands</strong></summary>
 
 | Trigger | Deterministic Action |
 | --- | --- |
@@ -142,7 +142,36 @@ flowchart LR
 | `quota_spike` | Stop before `>= 4x` reasoning/worker spend unless explicitly warned & approved |
 | `dependency_discovered` | Inspect shared schema/consumers first, serialize overlapping edits |
 
-Also included: **4 Sandboxed Agent Templates** (`templates/agents/planner.md`, `builder.md`, `verifier.md`, `researcher.md`) pre-configured with `model: inherit`, `commandExecutionPolicy: sandbox`, and `OWNS / MUST NOT TOUCH / DONE MEANS / REPORTS TO` contracts. See [QUICKSTART.md](QUICKSTART.md) for all 16 CLI commands.
+### 4 Sandboxed Agent Templates (`templates/agents/`)
+
+Pre-configured with YAML frontmatter (`tools`, `model: inherit`, `commandExecutionPolicy: sandbox`) and scoped instructions:
+- `templates/agents/coordinator.md` — Stage-1 read-only planner, `<= 10`-line blast summaries, `4-5x` quota warnings, and `@verifier` dispatch (`max 2` reject rounds).
+- `templates/agents/builder.md` — Stage-2 worker scoped strictly to `ownedFiles`, reporting exact `path:line` citations, exit codes, and SHA-256 digests.
+- `templates/agents/verifier.md` — Independent read-only verifier starting from `defaultVerdict = "refuted"` (`maxRejectRounds = 2`, paste last 20 lines).
+- `templates/agents/researcher.md` — Stage-1 read-only reconnaissance analyst treating external content strictly as untrusted data.
+
+### All 16 CLI Commands (`node bin/frontier-autopilot.cjs <command>`)
+
+| Command | Summary |
+| --- | --- |
+| `init [--force]` | Scaffold `.autopilot/` scar ledger & `.agents/agents/*.md` templates |
+| `audit-prompt <file.md>` | Run 12-gate frontier prompt audit (`G1`–`G12`) |
+| `audit-agents [dir]` | Audit `.agents/agents/*.md` sandbox & model floor compliance |
+| `provenance <file.md>` | Verify `path:line`, `#Lstart-Lend`, `PASS` ratios & SHA-256 digests |
+| `blast-radar <file...>` | Scan static coupling, top-3 riskiest files & runnable checks |
+| `scars init\|match\|record\|prevent` | Manage persistent 8-seed scar immune memory ledger |
+| `checkpoint save\|resume` | Save `< 2 KB` SHA-256 handoff checkpoint or detect resume drift |
+| `pivot --trigger <name>` | Compute deterministic mid-task recovery plan |
+| `telemetry diff\|burn` | Measure KV-cache common prefix & estimate quota multiplier |
+| `discover [--write]` | Read-only binary, agent, skill & presence-only (`SET`/`MISSING`) snapshot |
+| `holdouts [--seed N] [--count N]` | Generate deterministic unseen adversarial evaluation cases |
+| `export-adk [--task name]` | Export ADK 2.0 `ParallelAgent -> JoinNode -> Verdict` Python workflow |
+| `gepa diagnose\|frontier` | Diagnose prompt failures & prune non-vacuous Pareto frontier |
+| `redteam` | Run 12 live adversarial attacks across enforcement modules |
+| `demo` | Run offline E2E walkthrough inside a clean temporary directory |
+| `verify` | Execute full 12-module red-team & E2E verification gate |
+
+See [QUICKSTART.md](QUICKSTART.md) for copyable starter walkthroughs.
 
 </details>
 
