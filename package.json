@@ -1,0 +1,37 @@
+{
+  "name": "frontier-prompting-autopilot-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT toolkit for 12-gate frontier prompting, KV-cache prefix telemetry, cross-family verifier contracts, ADK 2.0 workflow export, GEPA Pareto reflection, claim provenance, blast-radius scanning, scar immune memory, sub-2KB checkpoints, unseen holdout synthesis, and live red-team fuzzing.",
+  "license": "MIT",
+  "main": "./lib/frontier-audit.cjs",
+  "bin": {
+    "frontier-autopilot": "./bin/frontier-autopilot.cjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "templates/",
+    "LICENSE",
+    "README.md",
+    "QUICKSTART.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "demo": "node bin/frontier-autopilot.cjs demo",
+    "verify": "node bin/frontier-autopilot.cjs verify"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai-agents",
+    "prompt-engineering",
+    "kv-cache",
+    "adk",
+    "gepa",
+    "multi-agent",
+    "provenance",
+    "redteam",
+    "zero-dependency"
+  ]
+}
