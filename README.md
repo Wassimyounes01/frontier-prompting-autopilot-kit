@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Moved to `genesis-agent-os`.** Keep your current installation. For updates and new issues, use the maintained project. This repository preserves the previous version and its history.
+>
+> **[Open genesis-agent-os](../../../genesis-agent-os/blob/main/frontier.md)** · [Download this component only](../../../genesis-agent-os/releases/download/standalone-2026.12/frontier-prompting-autopilot-kit.zip)
+
 <p align="center">
   <img src="./assets/banner.svg" alt="Frontier Prompting and Autopilot Kit Banner" width="100%" />
 </p>
