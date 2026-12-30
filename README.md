@@ -2,6 +2,20 @@
   <img src="./assets/banner.svg" alt="Frontier Prompting and Autopilot Kit Banner" width="100%" />
 </p>
 
+Review a detailed AI work brief before giving it to a team. The kit checks for gaps such as missing evidence, unclear review steps and missing instructions for undoing a change.
+
+## Is this task ready to give to an AI team?
+
+A checkout brief says “make sure it works” but gives no test or rollback step. The audit flags those gaps. Add a specific test command, a rollback plan and an independent reviewer, then run the audit again to see which requirements still need attention.
+
+- **Review a handoff** — Look for missing references and placeholder text before a teammate wastes time hunting for the right files.
+- **Learn from a failed change** — Record a recurring mistake and the condition that exposed it. Check for that pattern the next time a similar task arrives.
+
+> [!TIP]
+> Run `npm run demo` from the project folder. Read [the audit tests](tests/frontier-autopilot.test.cjs) for examples of what the rules consider a failure.
+
+The checks look for specific patterns in instructions. A passing brief still needs a person to judge whether the requested solution makes sense.
+
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js >= 20.0.0" />
   <img src="https://img.shields.io/badge/Dependencies-0_npm_packages-a855f7?style=for-the-badge" alt="Zero npm Dependencies" />
